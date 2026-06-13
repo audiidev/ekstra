@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekstrakurikuler SMAN 24 Kediri</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#1E3A8A',
+                        gold: '#FBBF24',
+                        darkBg: '#0F172A',
+                        darkCard: '#1E293B'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1E3A8A;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-darkBg dark:text-slate-200 transition-colors duration-300">
+
+    <div id="loader" class="loader-wrapper">
+        <div class="flex flex-col items-center">
+            <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-gold mb-4"></div>
+            <p class="text-white font-semibold tracking-wider">SRMA 24 KEDIRI</p>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-50 shadow-md backdrop-blur-md bg-white/90 dark:bg-darkBg/90 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="flex items-center space-x-3 group">
+                <div class="bg-navy p-2 rounded-lg text-gold group-hover:scale-105 transition-transform">
+                    <i class="fas fa-graduation-cap text-2xl"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-lg block text-navy dark:text-white tracking-tight leading-none">Ekskul SRMA 24 KEDIRI</span>
+                    <span class="text-xs text-slate-500 dark:text-gold font-medium">Kota Kediri</span>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center space-x-8 font-medium text-slate-600 dark:text-slate-300">
+                <a href="#home" class="hover:text-navy dark:hover:text-gold transition-colors">Beranda</a>
+                <a href="#tentang" class="hover:text-navy dark:hover:text-gold transition-colors">Tentang</a>
+                <a href="#ekstrakurikuler" class="hover:text-navy dark:hover:text-gold transition-colors">Ekstrakurikuler</a>
+                <a href="#pendaftaran" class="hover:text-navy dark:hover:text-gold transition-colors">Pendaftaran</a>
+                <a href="#galeri" class="hover:text-navy dark:hover:text-gold transition-colors">Galeri</a>
+                <a href="#kontak" class="hover:text-navy dark:hover:text-gold transition-colors">Kontak</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button id="darkModeToggle" class="p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-gold hover:ring-2 hover:ring-gold/50 transition-all">
+                    <i id="themeIcon" class="fas fa-moon text-lg"></i>
+                </button>
+
+                <button id="mobileMenuBtn" class="lg:hidden p-2 text-slate-700 dark:text-white focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </nav>
+
+        <div id="mobileMenu" class="hidden lg:hidden bg-white dark:bg-darkCard border-t border-slate-100 dark:border-slate-700 px-6 py-4 space-y-3 shadow-inner">
+            <a href="#home" class="mobile-link block py-2 font-medium text-slate-600 dark:text-slate-300">Beranda</a>
+            <a href="#tentang" class="mobile-link block py-2 font-medium text-slate-600 dark:text-slate-300">Tentang</a>
+            <a href="#ekstrakurikuler" class="mobile-link block py-2 font-medium text-slate-600 dark:text-slate-300">Ekstrakurikuler</a>
+            <a href="#pendaftaran" class="mobile-link block py-2 font-medium text-slate-600 dark:text-slate-300">Pendaftaran</a>
+            <a href="#galeri" class="mobile-link block py-2 font-medium text-slate-600 dark:text-slate-300">Galeri</a>
+            <a href="#kontak" class="mobile-link block py-2 font-medium text-slate-600 dark:text-slate-300">Kontak</a>
+        </div>
+    </header>
+
+    <section id="home" class="relative min-h-[90vh] flex items-center justify-center text-center text-white bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=1920');">
+        <div class="absolute inset-0 bg-gradient-to-b from-navy/90 via-navy/80 to-slate-900/90 z-10"></div>
+        <div class="relative z-20 px-6 max-w-4xl mx-auto" data-aos="fade-up" data-aos-duration="1000">
+            <span class="inline-block px-4 py-1.5 bg-gold text-navy text-xs font-bold uppercase rounded-full mb-6 tracking-wider shadow-lg">Wadah Kreativitas Siswa</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight leading-tight">
+                Ekstrakurikuler <span class="text-gold">SMA Negeri 24 Kediri</span>
+            </h1>
+            <p class="text-base md:text-xl font-light text-slate-200 mb-10 max-w-2xl mx-auto leading-relaxed">
+                "Kembangkan Bakat, Raih Prestasi, dan Bangun Karakter Bersama Kami"
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#pendaftaran" class="w-full sm:w-auto px-8 py-4 bg-gold hover:bg-yellow-500 text-navy font-bold rounded-xl shadow-lg hover:shadow-gold/30 transition-all duration-300 transform hover:-translate-y-0.5 text-center">
+                    Daftar Sekarang <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+                <a href="#ekstrakurikuler" class="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl border border-white/30 backdrop-blur-sm transition-all duration-300 text-center">
+                    Lihat Ekstrakurikuler
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="tentang" class="py-24 bg-white dark:bg-darkBg overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="w-full lg:w-1/2 relative" data-aos="fade-right">
+                    <div class="absolute -top-4 -left-4 w-72 h-72 bg-gold/10 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-4 -right-4 w-72 h-72 bg-navy/10 rounded-full blur-3xl"></div>
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80&w=800" alt="Tentang Ekskul" class="relative z-10 w-full h-[400px] object-cover rounded-2xl shadow-2xl">
+                </div>
+                <div class="w-full lg:w-1/2" data-aos="fade-left">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="w-8 h-1 bg-navy dark:bg-gold rounded-full"></span>
+                        <span class="text-sm font-bold uppercase tracking-wider text-navy dark:text-gold">Tentang Kami</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-6 leading-tight">
+                        Membentuk Generasi Unggul dan Berkarakter
+                    </h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+                        Kegiatan ekstrakurikuler SMA Negeri 24 Kediri merupakan wadah bagi siswa untuk mengembangkan minat, bakat, kreativitas, kepemimpinan, kerja sama, dan karakter positif melalui berbagai kegiatan yang edukatif dan inspiratif. Kami berkomitmen untuk mendukung penuh segala bentuk potensi non-akademik demi masa depan cerah para siswa.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start space-x-3">
+                            <div class="text-navy dark:text-gold mt-1"><i class="fas fa-check-circle text-xl"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 dark:text-white">Edukati & Inspiratif</h4>
+                                <p class="text-xs text-slate-500">Program terarah.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="text-navy dark:text-gold mt-1"><i class="fas fa-check-circle text-xl"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 dark:text-white">Pembina Ahli</h4>
+                                <p class="text-xs text-slate-500">Dimentori profesional.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ekstrakurikuler" class="py-24 bg-slate-50 dark:bg-darkCard transition-colors">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-20" data-aos="fade-up">
+                <span class="text-sm font-bold uppercase tracking-wider text-navy dark:text-gold block mb-3">Pilihan Program</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Katalog Ekstrakurikuler</h2>
+                <div class="w-16 h-1 bg-navy dark:bg-gold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-darkBg rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group border border-slate-100 dark:border-slate-800" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="tari.png" alt="Ekskul Tari" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 bg-gold text-navy p-3 rounded-xl shadow-lg">
+                            <i class="fas fa-theater-masks text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4 group-hover:text-navy dark:group-hover:text-gold transition-colors">Ekstrakurikuler Tari</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Wadah bagi siswa yang memiliki minat dalam seni tari tradisional maupun modern untuk melestarikan budaya Indonesia sekaligus mengembangkan kreativitas, kepercayaan diri, dan kemampuan tampil di depan umum.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-darkBg rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group border border-slate-100 dark:border-slate-800" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="musik.png" alt="Ekskul Musik" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 bg-gold text-navy p-3 rounded-xl shadow-lg">
+                            <i class="fas fa-music text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4 group-hover:text-navy dark:group-hover:text-gold transition-colors">Seni Musik</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Memberikan kesempatan kepada siswa untuk mengembangkan bakat bermain alat musik, bernyanyi, dan menciptakan karya musik sambil melatih kerja sama kelompok serta mengasah kreativitas seni.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-darkBg rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group border border-slate-100 dark:border-slate-800" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="padus.png" alt="Ekskul Padus" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 bg-gold text-navy p-3 rounded-xl shadow-lg">
+                            <i class="fas fa-microphone-alt text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4 group-hover:text-navy dark:group-hover:text-gold transition-colors">Paduan Suara</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Melatih kemampuan vokal, teknik bernyanyi, harmonisasi suara, kedisiplinan, serta kerja sama tim yang solid dalam menyongsong berbagai penampilan panggung dan perlombaan bergengsi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-navy text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div data-aos="zoom-in" data-aos-delay="100">
+                    <div class="text-4xl md:text-5xl font-extrabold text-gold mb-2 counter" data-target="3">0</div>
+                    <p class="text-sm uppercase tracking-wider text-slate-300 font-medium">Ekskul Aktif</p>
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="200">
+                    <div class="text-4xl md:text-5xl font-extrabold text-gold mb-2 flex justify-center"><span class="counter" data-target="150">0</span>+</div>
+                    <p class="text-sm uppercase tracking-wider text-slate-300 font-medium">Anggota Aktif</p>
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="300">
+                    <div class="text-4xl md:text-5xl font-extrabold text-gold mb-2 flex justify-center"><span class="counter" data-target="20">0</span>+</div>
+                    <p class="text-sm uppercase tracking-wider text-slate-300 font-medium">Prestasi Diraih</p>
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="400">
+                    <div class="text-4xl md:text-5xl font-extrabold text-gold mb-2 flex justify-center"><span class="counter" data-target="10">0</span>+</div>
+                    <p class="text-sm uppercase tracking-wider text-slate-300 font-medium">Pembina Ahli</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pendaftaran" class="py-24 bg-white dark:bg-darkBg transition-colors">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="bg-slate-50 dark:bg-darkCard p-8 md:p-12 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800" data-aos="fade-up">
+                <div class="text-center mb-12">
+                    <span class="text-sm font-bold uppercase tracking-wider text-navy dark:text-gold block mb-2">Gabung Bersama Kami</span>
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Formulir Pendaftaran Online</h2>
+                </div>
+
+                <form id="regForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Nama Lengkap</label>
+                            <input type="text" id="nama" required class="w-full px-4 py-3 bg-white dark:bg-darkBg border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-navy dark:focus:ring-gold outline-none transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">NISN</label>
+                            <input type="number" id="nisn" required class="w-full px-4 py-3 bg-white dark:bg-darkBg border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-navy dark:focus:ring-gold outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Kelas</label>
+                            <select id="kelas" required class="w-full px-4 py-3 bg-white dark:bg-darkBg border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-navy dark:focus:ring-gold outline-none transition-all">
+                                <option value="">Pilih Kelas</option>
+                                <option value="X">Kelas X</option>
+                                <option value="XI">Kelas XI</option>
+                                <option value="XII">Kelas XII</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Jenis Kelamin</label>
+                            <div class="flex items-center space-x-4 py-3">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="jk" value="Laki-laki" checked class="text-navy focus:ring-navy">
+                                    <span class="ml-2 text-sm text-slate-700 dark:text-slate-300">Laki-laki</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="jk" value="Perempuan" class="text-navy focus:ring-navy">
+                                    <span class="ml-2 text-sm text-slate-700 dark:text-slate-300">Perempuan</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Nomor WhatsApp</label>
+                            <input type="tel" id="wa" placeholder="08xxxxxxxxxx" required class="w-full px-4 py-3 bg-white dark:bg-darkBg border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-navy dark:focus:ring-gold outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Pilihan Ekstrakurikuler</label>
+                        <select id="ekskulPilihan" required class="w-full px-4 py-3 bg-white dark:bg-darkBg border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-navy dark:focus:ring-gold outline-none transition-all">
+                            <option value="">Pilih Ekstrakurikuler</option>
+                            <option value="Tari">Ekstrakurikuler Tari</option>
+                            <option value="Seni Musik">Ekstrakurikuler Seni Musik</option>
+                            <option value="Paduan Suara">Ekstrakurikuler Paduan Suara</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Alamat Rumah</label>
+                        <textarea id="alamat" rows="3" required class="w-full px-4 py-3 bg-white dark:bg-darkBg border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-navy dark:focus:ring-gold outline-none transition-all"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Alasan Mengikuti</label>
+                        <textarea id="alasan" rows="3" required class="w-full px-4 py-3 bg-white dark:bg-darkBg border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-navy dark:focus:ring-gold outline-none transition-all"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-navy hover:bg-blue-800 text-white dark:bg-gold dark:text-navy dark:hover:bg-yellow-500 font-bold rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5">
+                        Kirim Pendaftaran <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeri" class="py-24 bg-slate-50 dark:bg-darkCard transition-colors">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-20" data-aos="fade-up">
+                <span class="text-sm font-bold uppercase tracking-wider text-navy dark:text-gold block mb-3">Dokumentasi</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Galeri Kegiatan</h2>
+                <div class="w-16 h-1 bg-navy dark:bg-gold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="overflow-hidden rounded-2xl shadow-md h-64 relative group" data-aos="zoom-in">
+                    <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&q=80&w=600" alt="Latihan Tari" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white p-4">
+                        <span class="font-semibold tracking-wide border-b border-gold pb-1">Latihan Tari Tradisional</span>
+                    </div>
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-md h-64 relative group" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?auto=format&fit=crop&q=80&w=600" alt="Pentas Tari" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white p-4">
+                        <span class="font-semibold tracking-wide border-b border-gold pb-1">Pentas Seni Tari</span>
+                    </div>
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-md h-64 relative group" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&q=80&w=600" alt="Latihan Musik" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white p-4">
+                        <span class="font-semibold tracking-wide border-b border-gold pb-1">Latihan Studio Musik</span>
+                    </div>
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-md h-64 relative group" data-aos="zoom-in">
+                    <img src="padus.png" alt="Penampilan Band" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white p-4">
+                        <span class="font-semibold tracking-wide border-b border-gold pb-1">Penampilan Band Sekolah</span>
+                    </div>
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-md h-64 relative group" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="musik.png" alt="Latihan Padus" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white p-4">
+                        <span class="font-semibold tracking-wide border-b border-gold pb-1">Latihan Paduan Suara</span>
+                    </div>
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-md h-64 relative group" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="tari.png" alt="Kompetisi Padus" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white p-4">
+                        <span class="font-semibold tracking-wide border-b border-gold pb-1">Kompetisi Tingkat Provinsi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white dark:bg-darkBg transition-colors overflow-hidden">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center mb-12">
+                <span class="text-sm font-bold uppercase tracking-wider text-navy dark:text-gold block mb-2">Suara Siswa</span>
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Testimoni Anggota</h2>
+            </div>
+
+            <div class="relative bg-slate-50 dark:bg-darkCard p-8 md:p-16 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800">
+                <div id="testimonialContainer" class="relative min-h-[160px]">
+                    <div class="testimonial-slide transition-all duration-500 transform space-y-4">
+                        <p class="text-lg md:text-xl italic text-slate-600 dark:text-slate-300 leading-relaxed">
+                            "Melalui ekstrakurikuler Tari saya menjadi lebih percaya diri dan berani tampil di depan umum."
+                        </p>
+                        <div>
+                            <h4 class="font-bold text-navy dark:text-gold text-lg">Siswa Kelas XI</h4>
+                            <p class="text-xs text-slate-400">Anggota Ekskul Tari</p>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-slide transition-all duration-500 transform space-y-4 hidden opacity-0">
+                        <p class="text-lg md:text-xl italic text-slate-600 dark:text-slate-300 leading-relaxed">
+                            "Ekstrakurikuler Musik membantu saya mengembangkan bakat bermain gitar dan bekerja sama dalam tim."
+                        </p>
+                        <div>
+                            <h4 class="font-bold text-navy dark:text-gold text-lg">Siswa Kelas X</h4>
+                            <p class="text-xs text-slate-400">Anggota Seni Musik</p>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-slide transition-all duration-500 transform space-y-4 hidden opacity-0">
+                        <p class="text-lg md:text-xl italic text-slate-600 dark:text-slate-300 leading-relaxed">
+                            "Paduan Suara membuat saya lebih disiplin dan mampu meningkatkan kemampuan vokal."
+                        </p>
+                        <div>
+                            <h4 class="font-bold text-navy dark:text-gold text-lg">Siswa Kelas XII</h4>
+                            <p class="text-xs text-slate-400">Anggota Paduan Suara</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-3 mt-8">
+                    <button id="prevTesti" class="p-3 bg-white dark:bg-darkBg rounded-full shadow-md text-slate-600 dark:text-white hover:bg-navy hover:text-white dark:hover:bg-gold dark:hover:text-navy transition-all">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button id="nextTesti" class="p-3 bg-white dark:bg-darkBg rounded-full shadow-md text-slate-600 dark:text-white hover:bg-navy hover:text-white dark:hover:bg-gold dark:hover:text-navy transition-all">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="py-24 bg-slate-50 dark:bg-darkCard transition-colors">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <div data-aos="fade-right">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="w-8 h-1 bg-navy dark:bg-gold rounded-full"></span>
+                        <span class="text-sm font-bold uppercase tracking-wider text-navy dark:text-gold">Hubungi Kami</span>
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-8">Informasi Kontak Sekolah</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-white dark:bg-darkBg p-3.5 rounded-xl shadow-md text-navy dark:text-gold">
+                                <i class="fas fa-map-marker-alt text-xl w-6 text-center"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 dark:text-white">Alamat Sekolah</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Gg. 2, Bulusari Utara, Bulusari, Kec. Tarokan, Kabupaten Kediri, Jawa Timur 64152</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-white dark:bg-darkBg p-3.5 rounded-xl shadow-md text-navy dark:text-gold">
+                                <i class="fas fa-phone-alt text-xl w-6 text-center"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 dark:text-white">Nomor Telepon</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">081234567890</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-white dark:bg-darkBg p-3.5 rounded-xl shadow-md text-navy dark:text-gold">
+                                <i class="fas fa-envelope text-xl w-6 text-center"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 dark:text-white">Email Resmi</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">SRMA24kediri@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-4 mt-10">
+                        <a href="#" class="w-12 h-12 bg-white dark:bg-darkBg flex items-center justify-center rounded-xl shadow-md text-slate-600 dark:text-slate-300 hover:bg-navy hover:text-white dark:hover:bg-gold dark:hover:text-navy transition-all">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-white dark:bg-darkBg flex items-center justify-center rounded-xl shadow-md text-slate-600 dark:text-slate-300 hover:bg-navy hover:text-white dark:hover:bg-gold dark:hover:text-navy transition-all">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="w-full h-96 rounded-3xl overflow-hidden shadow-xl border border-white dark:border-slate-800" data-aos="fade-left">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.951556942065!2d112.0118237!3d-7.816158!2m3!1f0!2f0!3f0!3m2!1i1020!2i768!4f13.1!3m3!1m2!1s0x2e78571068800539%3A0x6e9fcd865be1b86d!2sGg.%202,%20Bulusari%20Utara,%20Bulusari,%20Kec.%20Tarokan,%20Kabupaten%20Kediri,%20Jawa%20Timur%2064152!5e0!3m2!1sid!2sid!4v1700000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-navy text-white pt-16 pb-8 border-t border-white/10">
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-8">
+                <div class="inline-block bg-white/10 p-3 rounded-2xl mb-4">
+                    <i class="fas fa-graduation-cap text-3xl text-gold"></i>
+                </div>
+                <h3 class="text-2xl font-bold tracking-wide">SRMA 24 Kediri</h3>
+                <p class="text-gold text-sm font-light mt-2 tracking-widest uppercase">"Berprestasi, Kreatif, dan Berkarakter"</p>
+            </div>
+            <hr class="border-white/10 my-8">
+            <p class="text-xs text-slate-400 tracking-wider">© 2026 SRMA 24 Kediri. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <div id="successPopup" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white dark:bg-darkCard rounded-3xl p-8 max-w-md w-full text-center shadow-2xl border border-slate-100 dark:border-slate-800 transform scale-95 transition-transform duration-300">
+            <div class="w-16 h-16 bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400 flex items-center justify-center rounded-full mx-auto mb-6 text-2xl">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Pendaftaran Sukses!</h3>
+            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
+                Pendaftaran berhasil dikirim. Terima kasih telah bergabung dengan Ekstrakurikuler SRMA 24 Kediri.
+            </p>
+            <button id="closePopup" class="w-full py-3 bg-navy text-white dark:bg-gold dark:text-navy font-semibold rounded-xl shadow-md transition-all">
+                Selesai
+            </button>
+        </div>
+    </div>
+
+    <button id="backToTop" class="fixed bottom-6 right-6 z-40 p-4 bg-gold text-navy rounded-full shadow-lg opacity-0 visibility-hidden transition-all duration-300 hover:-translate-y-1">
+        <i class="fas fa-arrow-up text-lg"></i>
+    </button>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inisialisasi AOS Animation
+        AOS.init({
+            once: true,
+            duration: 800
+        });
+
+        // Hapus Preloader saat halaman dimuat
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            loader.style.visibility = 'hidden';
+            startCounters();
+        });
+
+        // Pengaturan Dark Mode Kompleks
+        const html = document.documentElement;
+        const themeIcon = document.getElementById('themeIcon');
+        const darkModeToggle = document.getElementById('darkModeToggle');
+
+        darkModeToggle.addEventListener('click', () => {
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                themeIcon.className = 'fas fa-moon text-lg';
+            } else {
+                html.classList.add('dark');
+                themeIcon.className = 'fas fa-sun text-lg';
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Animasi Counter Stats Berjalan
+        function startCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const speed = target / 50; 
+                const updateCount = () => {
+                    const count = +counter.innerText;
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + speed);
+                        setTimeout(updateCount, 30);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // Testimoni Slider Logic
+        const slides = document.querySelectorAll('.testimonial-slide');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.remove('hidden');
+                    setTimeout(() => {
+                        slide.classList.remove('opacity-0');
+                    }, 50);
+                } else {
+                    slide.classList.add('hidden', 'opacity-0');
+                }
+            });
+        }
+
+        document.getElementById('nextTesti').addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        });
+
+        document.getElementById('prevTesti').addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        });
+
+        // Form Validation & Popup Logic
+        const regForm = document.getElementById('regForm');
+        const successPopup = document.getElementById('successPopup');
+        const popupCard = successPopup.querySelector('div');
+
+        regForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Logika validasi sederhana menggunakan native input constraints
+            if (regForm.checkValidity()) {
+                successPopup.classList.remove('hidden');
+                setTimeout(() => {
+                    successPopup.classList.remove('opacity-0');
+                    popupCard.classList.remove('scale-95');
+                }, 50);
+                regForm.reset();
+            }
+        });
+
+        document.getElementById('closePopup').addEventListener('click', () => {
+            successPopup.classList.add('opacity-0');
+            popupCard.classList.add('scale-95');
+            setTimeout(() => {
+                successPopup.classList.add('hidden');
+            }, 300);
+        });
+
+        // Back to Top Button Interaction
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTop.classList.remove('opacity-0', 'visibility-hidden');
+                backToTop.classList.add('opacity-100');
+            } else {
+                backToTop.classList.remove('opacity-100');
+                backToTop.classList.add('opacity-0', 'visibility-hidden');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
